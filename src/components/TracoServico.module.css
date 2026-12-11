@@ -1,0 +1,18 @@
+.croqui {
+  display:block;width:48px;height:46px;flex:none;
+  fill:none;stroke:var(--terracota-texto);stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+  view-timeline-name:--desenho-servico;
+}
+@supports (animation-timeline:view()) {
+  @media(prefers-reduced-motion:no-preference) {
+    .croqui path {
+      stroke-dasharray:1;
+      animation:riscar linear both;
+      animation-timeline:--desenho-servico;
+      animation-range:cover 3% cover 26%;
+    }
+    .croqui path:last-child {animation-range:cover 16% cover 34%}
+  }
+}
+@keyframes riscar {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

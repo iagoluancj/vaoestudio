@@ -1,0 +1,4 @@
+.passagem{position:fixed;inset:0;clip-path:inset(var(--cabecalho) 0 0);overflow:hidden;pointer-events:none;z-index:9}
+.prova{position:absolute;left:0;top:0;background-position:center;background-size:cover;box-shadow:0 0 0 4px #eddfc6,0 14px 35px #241d1a40;will-change:transform}
+@media(prefers-reduced-motion:reduce){.passagem{display:none}}
+.vegetal{position:absolute;left:0;top:0;transform-origin:center;background:linear-gradient(110deg,#faf4ddc9,#e5dac1a8);border:1px solid #a88c6e70;box-shadow:0 8px 18px #382e242a}

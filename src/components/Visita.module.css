@@ -1,0 +1,46 @@
+.visita{background:#302e27}
+.capa{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.5rem,4vw,4rem) var(--margem);min-height:clamp(480px,70svh,830px);color:#fffaf0;overflow:hidden}
+.capaFoto{z-index:-2;object-fit:cover;object-position:50% 57%;animation:aproximar 1.3s ease-out both}
+.sombra{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#201a14aa,transparent 70%),linear-gradient(0deg,#191610aa,transparent 65%)}
+.ficha,.comparacao>div>p:first-child{letter-spacing:.13em;font-size:.75rem;text-transform:uppercase;margin:0}.ficha span{margin:0 .5rem;opacity:.7}
+.chamada{max-width:50rem}.chamada h1,.comparacao h2{margin:0;font:400 clamp(3.4rem,6.8vw,7.4rem)/.96 var(--fonte-titulo);letter-spacing:-.05em}
+.chamada p{margin:.85rem 0 1.1rem;max-width:38ch;font-size:1.04rem}
+.pedir{border:1px solid #f1ecde8a;background:#332e2890;color:#fff;padding:.75rem 1.15rem;cursor:pointer;font:inherit}
+.barra{padding:.75rem var(--margem);display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#302e27;color:#faf4e7}
+.barra>span{font:italic 1.3rem var(--fonte-titulo)}.barra>div{display:flex;gap:.3rem}
+.barra button{display:flex;align-items:center;gap:.45rem;background:transparent;border:1px solid transparent;color:inherit;padding:.55rem .8rem;cursor:pointer;font:inherit}
+.barra button[aria-pressed=true]{background:#514e42;border-color:#797364}.barra b{font-size:1.1em;font-weight:400;color:#ead5af}
+.comparacao{background:#e0d3bf;display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,1.5fr);align-items:center;gap:3rem;padding:2rem var(--margem)}
+.comparacao h2{font-size:clamp(2.8rem,5vw,5.5rem);margin:.35em 0}
+@keyframes aproximar{from{transform:scale(1.045)}to{transform:scale(1)}}
+@media(max-width:760px){.capa{min-height:clamp(405px,63svh,580px)}.capaFoto{object-position:59% center}.sombra{background:linear-gradient(0deg,#191610df,transparent 82%),linear-gradient(180deg,#211c1670,transparent 20%)}.barra{justify-content:center;padding:.65rem .4rem}.barra>span{display:none}.barra button{font-size:.84rem;padding:.6rem .55rem}.comparacao{grid-template-columns:1fr;gap:1rem;padding:1.5rem var(--margem)}}
+@media(prefers-reduced-motion:reduce){.capaFoto{animation:none}}
+.visita{--altura-visita:clamp(480px,70svh,830px)}
+.capa,.comparacao,.carregando{height:var(--altura-visita);min-height:0}
+.carregando{display:grid;place-items:center;background:#e1d4bf}
+.capaFoto{animation:none}
+.antes{object-fit:cover;object-position:50% 57%;z-index:-2;opacity:0;pointer-events:none}
+.antes[data-pronto=true]{animation:revelacao 4.4s both}
+@keyframes revelacao{0%{opacity:0;clip-path:inset(0)}14%,38%{opacity:1;clip-path:inset(0)}94%{opacity:1;clip-path:inset(0 0 0 100%)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
+.comparacao{grid-template-rows:minmax(0,1fr)}
+.comparacao>figure{width:100%;height:100%;min-height:0}
+.comparacao>figure>div{height:100%;aspect-ratio:auto}
+@media(max-width:760px){.visita{--altura-visita:clamp(405px,63svh,580px)}.antes{object-position:59% center}.comparacao{grid-template-rows:auto minmax(0,1fr)}.comparacao h2{margin:.15em 0}.comparacao p{margin:.3em 0}}
+@media(prefers-reduced-motion:reduce){.antes[data-pronto=true]{animation:none}}
+
+/* A fotografia e o traçado compartilham o mesmo plano para manter o registro. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .capa { view-timeline-name: --saida-capa; }
+    .capa > [aria-hidden="true"] {
+      transform-origin: 60% 70%;
+      animation: afastarAmbiente linear both;
+      animation-timeline: --saida-capa;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes afastarAmbiente {
+  from { translate: 0 0; scale: 1; }
+  to { translate: 0 24%; scale: 1.23; }
+}

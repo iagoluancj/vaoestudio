@@ -1,0 +1,22 @@
+.quadro{position:absolute;inset:0;z-index:-2;pointer-events:none;container-type:size;--fx:.5;--fy:.57}
+.quadro img{object-fit:cover;object-position:50% 57%}
+.passado,.calque,.papel,.regua{position:absolute;inset:0}
+.passado,.calque,.regua{opacity:0}
+.papel{background:linear-gradient(#3b493e66,#2f403be6),repeating-linear-gradient(0deg,transparent 0 22px,#f4e5bb44 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,#f4e5bb44 22px 23px)}
+.traco{position:absolute;width:max(100cqw,150cqh);height:max(66.6667cqw,100cqh);left:calc((100cqw - max(100cqw,150cqh))*var(--fx));top:calc((100cqh - max(100cqh,66.6667cqw))*var(--fy));stroke:#ffefcd;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.regua{border-left:1px solid #ffedc5;background:linear-gradient(90deg,#f7daae55,transparent 12px)}
+.rever{position:absolute;top:clamp(1.4rem,4vw,4rem);right:var(--margem);display:flex;align-items:center;gap:.45rem;padding:.35rem .7rem;background:#221f1abd;color:#fff5e5;border:1px solid #f0e8d266;border-radius:2rem;font:inherit;font-size:.8rem;cursor:pointer}
+.rever span{font-size:1.2rem}
+@media(prefers-reduced-motion:no-preference){
+.quadro[data-pronto=true] .passado{animation:antes 4.8s both}
+.quadro[data-pronto=true] .calque{animation:folha 4.8s both}
+.quadro[data-pronto=true] path{stroke-dasharray:1;animation:desenhar 1.05s ease-out both}
+.quadro[data-pronto=true] .regua{animation:varrer 4.8s both}
+}
+@keyframes antes{0%,18%{opacity:1}51%,100%{opacity:0}}
+@keyframes folha{0%,12%{opacity:0;clip-path:inset(0)}29%,47%{opacity:1;clip-path:inset(0)}91%{opacity:1;clip-path:inset(0 0 0 100%)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
+@keyframes varrer{0%,46%{opacity:0;transform:translateX(0)}47%{opacity:.95;transform:translateX(0)}91%{opacity:.95;transform:translateX(100%)}100%{opacity:0;transform:translateX(100%)}}
+@keyframes desenhar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:760px){.quadro{--fx:.59;--fy:.5}.quadro img{object-position:59% center}.rever{top:3.3rem}}
+@media(prefers-reduced-motion:reduce){.rever{display:none}}
+.vao{position:absolute;pointer-events:none;width:calc(max(100cqw,150cqh)*.134);height:calc(max(66.6667cqw,100cqh)*.215);left:calc((100cqw - max(100cqw,150cqh))*var(--fx) + max(100cqw,150cqh)*.274);top:calc((100cqh - max(100cqh,66.6667cqw))*var(--fy) + max(66.6667cqw,100cqh)*.388)}

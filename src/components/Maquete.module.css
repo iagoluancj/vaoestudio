@@ -1,0 +1,10 @@
+.maquete{position:relative;height:var(--altura-visita);background:radial-gradient(ellipse at 55% 34%,#f2e5cf,#d8c9b2);overflow:hidden}
+.maquete header{position:absolute;top:clamp(1rem,3vw,3rem);left:var(--margem);pointer-events:none;z-index:1}
+.maquete header p{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.maquete h2{font:400 clamp(2rem,3.8vw,4.5rem)/.98 var(--fonte-titulo);margin:0}
+.palco{position:absolute;inset:0;cursor:grab;touch-action:pan-y pinch-zoom;background-size:cover;background-position:center}
+.palco:active{cursor:grabbing}.palco canvas{width:100%;height:100%;display:block}
+.etapas,.aviso{position:absolute;bottom:.85rem;left:50%;transform:translateX(-50%);display:flex;white-space:nowrap;background:#f7f0e4ed;padding:.3rem;border:1px solid #baaa94}
+.etapas button{border:0;padding:.6rem .85rem;background:transparent;color:#37362e;font:inherit;font-size:.86rem;cursor:pointer}
+.etapas button[aria-pressed=true]{background:#413e34;color:white}
+@media(max-width:760px){.palco{inset:3.4rem 0 2.7rem}.etapas button{padding:.55rem .48rem;font-size:.78rem}.aviso{white-space:normal;width:90%}}

@@ -1,0 +1,4 @@
+.botao{position:absolute;top:12px;left:12px;z-index:4;display:flex;gap:.4rem;align-items:center;min-height:40px;padding:.45rem .75rem;background:#302d27e8;color:#fff9ed;border:1px solid #fff6;border-radius:2rem;font:inherit;font-size:.8rem;cursor:pointer}
+.campo{position:absolute;inset:0;z-index:2;cursor:crosshair;touch-action:pan-y}
+.lente{position:absolute;left:var(--x);top:var(--y);width:var(--diametro);height:var(--diametro);border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #fff3d8,0 0 0 6px #26231e4d,0 12px 24px #201b1744;pointer-events:none;background:#d8cfbc}
+.lente i{position:absolute;width:var(--largura);height:var(--altura);left:var(--bx);top:var(--by);background-image:var(--fonte);background-size:cover;background-position:center}

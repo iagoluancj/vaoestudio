@@ -1,0 +1,5 @@
+.moldura {position:fixed;inset:var(--cabecalho) 0 0;z-index:15;overflow:hidden;pointer-events:none}
+.papel {position:absolute;inset:0 -10%;opacity:0;transform:translateX(115%);
+  background:linear-gradient(90deg,#ad7053 0 2%,#deceac 2% 2.4%,transparent 2.4%),
+    repeating-linear-gradient(0deg,transparent 0 27px,#b1a08242 27px 28px),
+    repeating-linear-gradient(90deg,transparent 0 27px,#b1a08242 27px 28px),#ece2cf}
